@@ -1,0 +1,16 @@
+{
+  "id": 25767689,
+  "doi": "10.5281/zenodo.25767689",
+  "title": "Native Cubic Dispersion and Steepening on an Occupied Reciprocal Cubic Lattice: A Lean 4 KdV coefficient and frozen-tangent energy checkpoint",
+  "repo": "LeanKortewegDeVriesDerivation",
+  "files": {
+    "KdV-v1.pdf": "f294e0debf6c3914fee20dde9eaf225c",
+    "KdV-v1.tex": "4f319b71f453cc4fdeb1151fe73eb50f",
+    "KdV-illustration.png": "961fc1bda173719ecc175052e6f0cc93"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25767689",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25767688",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}

@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\draft}{\begin{center}\color{labteal}\fbox{\textbf{PREPRINT --- Owner proof verified; not peer reviewed}}\end{center}}
+
+\hypersetup{pdftitle={Native Cubic Dispersion and Steepening on an Occupied Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\title{\textbf{Native Cubic Dispersion and Steepening on an Occupied Reciprocal Cubic Lattice}\\[4pt]\large A Lean 4 KdV coefficient and frozen-tangent energy checkpoint}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\draft
+\begin{abstract}
+A prepared periodic occupied history of the reciprocal cubic-lattice action supports a density-visible slow acoustic branch. Starting from its exact coupled determinant, the formalization proves a negative cubic frequency correction and an integer-tick comoving phase limit. The quadratic native force is projected onto the moving acoustic profile with both radial responses retained, and the mixed derivative of the projected phase defect yields a negative right-moving steepening coefficient. A conserved and coercive half-step energy for the frozen four-row tangent supplies a linear-in-forcing accumulation estimate over the full native axis symbol interval. A separate archived numerical screen compares a finite set of live two-field packet evolutions with the predicted Korteweg--de Vries envelope and two controls. The nonlinear slow-time convergence theorem remains open; the numerical screen is not a uniform bound or experimental verification. The owner Lean build and declaration audit passed at the exact cited public revision; no LeanPool acceptance or peer review is claimed.
+\end{abstract}
+\noindent\textbf{Keywords:} Korteweg--de Vries; acoustic waves; cubic dispersion; nonlinear steepening; tangent energy; Lean 4.
+\section{Native model and scope}
+We use the unchanged reciprocal two-field cubic lattice action, with $\Psi_i,\chi_i\in\C^3$, six face neighbors of weight 2 and twelve edge neighbors of weight 1. For the set $D$ of these 18 nonzero offsets, write
+\begin{align*}
+(\mathcal L f)_i&=\sum_{v\in D}w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad \rho_{\chi,i}=\norm{\chi_i}^2,\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i .
+\end{align*}
+In native units, with vacuum magnitude 19 and equal kinetic weights, the accelerations are
+\begin{align*}
+ A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i.
+\end{align*}
+The centered native update is $q_{n+2}=2q_{n+1}-q_n+h^2 A(q_{n+1})$ for either field. Each result below works in its own explicitly prepared sector of this update, not in arbitrary solutions of the nonlinear action. The formalization is a calculation inside a proposed model; no empirical validation of the model follows.
+
+\section{Occupied acoustic branch and measured cubic correction}
+Work in the invariant one-component-per-field polarization of the unchanged action. The homogeneous occupied seed has squared regulator magnitude \(b=144\), matter occupancy \(a=3(361-b)^5/19^8\), and centered step \(h=1/19\). Both fields and both phases remain in the exact acoustic determinant. Let
+\[
+ D_h(\omega)=2(1-\cos(h\omega))/h^2,\qquad L(q)=24(1-\cos q).
+\]
+These are native centered phase and axial stencil symbols, not continuum replacements. Let \(s\) be the isolated slow slope in the interval \(0.064<s<0.065\), and write \(q_n\) for the actual periodic axis pitch used in the source. The phase speed is \(v(s)=\sqrt{6s}\).
+
+Using the finite-pitch coupled determinant and its secant identities, the proof extracts the correction \(\sigma(s)=\mathrm{slopeCorrection}(s)\) to the root. Combining spatial expansion and the centered clock gives the squared-frequency correction
+\[
+ C_4(s)=36\sigma(s)-s/2+h^2(6s)^2/12,\qquad
+ c_3(s)=C_4(s)/(2\sqrt{6s}).
+\]
+The theorem \code{slow\_live\_cubic} gives an isolated slow slope, a native density-visible live acoustic family at sufficiently fine pitch, \(c_3(s)<0\), and
+\[
+ \frac{\omega_n-\sqrt{6s}\,q_n}{q_n^3}\longrightarrow c_3(s).
+\]
+The exact comoving phase then has a cubic slow-time limit: if integer tick counts \(j_n\) satisfy \(hj_nq_n^3\to\tau\), the source proves the phase tends to \(\exp(\ii\tau c_3(s))\) in its positive temporal phase convention. This is a linear acoustic result.
+
+\section{Quadratic source and projected steepening}
+A nonlinear coefficient cannot be inferred from the frequency correction alone. The native force is expanded exactly in the perturbation parameter, retaining both matter and regulator rows. In the stationary plane-phase calculation, twice the native action per site is
+\begin{align*}
+ a D_h(\omega_\Psi)&+b D_h(\omega_\chi)-a^2/2-ab
+ -(b-361)^6/(2\cdot19^8)\\
+ &-bL(q_\chi)-abL(q_\Psi+q_\chi)/361 .
+\end{align*}
+The stationary density derivatives recover the exact force rates. The slow phase Hessian direction uses the coupled regulator response rather than an independently imposed scalar model. A cubic jet along that direction is strictly positive on the slow interval.
+
+For the nonuniform moving-profile comparison, define the matter and regulator radial preparations using the source's second-order density rays. \code{PacketSteepening.lean} solves both order-two radial response equations. \code{PacketProjection.lean} compares the proposed next layer to the actual centered advance and proves that a mixed derivative of the projected temporal and spatial phase imbalance equals the current curvature \(C(s)>0\). With \(I(s)=\mathrm{matterMass}+\mathrm{regulatorMass}\cdot\mathrm{direction}(s)^2>0\), the right-moving spatial phase-gradient steepening coefficient is exactly
+\[
+ \alpha(s)=-\frac{C(s)}{v(s)I(s)}<0 .
+\]
+Thus the sign is certified analytically, independently of fitted trajectory data. The finite-pitch modal forcing condition and phase-link balance are also formalized. These coefficient identities do not themselves establish a time-uniform nonlinear modulation theorem.
+
+\section{Frozen tangent energy estimate}
+The source defines a half-step energy \(E_k(u,v)\) for four real tangent components of the same occupied orbit, with native axis symbol \(k\in[0,24]\). Let \(K_k\) denote the stiffness bilinear form, \(\bar u=(u+v)/2\), and \(F_k(u,v,w)\) the centered row defect. The verified coercivity inequality is
+\[
+ \|v-u\|^2/40+h^2K_k(\bar u,\bar u)\le E_k(u,v).
+\]
+For an arbitrary four-row sequence \(z_j\), the theorem \code{forced\_axis\_energy\_accumulation} proves
+\[
+ \sqrt{E_k(z_N,z_{N+1})}\le\sqrt{E_k(z_0,z_1)}
+ +\sqrt{40}\sum_{j=0}^{N-1}\|F_k(z_j,z_{j+1},z_{j+2})\|.
+\]
+For the exact frozen tangent recurrence the energy is conserved. The zero-pitch constant phase remains free. This estimate prevents exponential amplification in the frozen linear error equation; it does not supply an estimate for arbitrary fully nonlinear moving histories.
+
+\section{Separate numerical packet screen}
+The repository archives a finite numerical screen in \code{examples/kdv\_packet\_screen.py}. This is separate from the Lean theorems. It advances both exact axis-invariant native fields with the derived radial launch responses, compares a phase-gradient readout to the numerical KdV comparator
+\[
+ U_\tau+\alpha U U_X+\beta U_{XXX}=0,\qquad \beta=-c_3(s)>0,
+\]
+and tests a dispersion-only envelope (\(\alpha=0\)) and reversed steepening (\(-\alpha\)). The readout uses actual neighboring phase differences, the comoving native coordinates, and actual committed ticks. The archived reported values at target slow time 0.3 are:
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Cells & Ticks & KdV RMS & Dispersion only & Reversed steepening\\
+\midrule
+64 & 6,024 & 0.0013193 & 0.028341 & 0.056898\\
+96 & 20,331 & 0.0007014 & 0.028624 & 0.057210\\
+128 & 48,191 & 0.0002307 & 0.028476 & 0.057081\\
+160 & 94,123 & 0.0002181 & 0.028521 & 0.057127\\
+192 & 162,644 & 0.0001734 & 0.028501 & 0.057109\\
+\bottomrule
+\end{tabular}
+\end{center}
+These numbers are transcribed from the exact pinned \code{DERIVATION.md}, not generated by this manuscript. They support the chosen comparison on the finite tested family. They are simulations, not experimental measurements, and no quantitative convergence rate or rigorous nonlinear estimate follows from the numerical numbers.
+
+\newpage
+\enlargethispage{2\baselineskip}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.88\linewidth]{KdV-illustration.png}
+\caption{Archived numerical packet screen on five lattice sizes at target slow time 0.3. Lower values mean closer phase-gradient comparison for that finite family. These source-reported simulation results are not the formal convergence theorem or physical data.}
+\end{figure}
+
+
+\section{Scope and reproducibility}
+The proof closes the cubic dispersion correction, nonlinear projected coefficient sign, and a frozen-tangent forcing estimate. It stops short of a uniform nonlinear KdV slow-time limit. The missing bridge is a full smooth traveling-profile residual, including mean, harmonic, radial and other acoustic components, and an energy estimate with uniformly summable nonlinear forcing on inverse-cubic time intervals. No SI calibration or experimentally observed wave is asserted. Related mathematical work proves approximation by KdV in a different FPU system \cite{comparison}; it is not an assumed theorem about this action.
+
+The public owner proof is pinned to \href{https://github.com/gpartin/LeanKortewegDeVriesDerivation/tree/3cd002aa78d816dd308888ac0a5beabca7ce647e}{revision 3cd002aa78d816dd308888ac0a5beabca7ce647e}; its \href{https://github.com/gpartin/LeanKortewegDeVriesDerivation/actions/runs/52597622350/job/162754952035}{proof workflow} passed. The mathematical declarations are in \code{MeasuredDispersion.lean}, \code{SlowCertificate.lean}, \code{SlowTimePhase.lean}, \code{PacketSteepening.lean}, \code{PacketProjection.lean}, \code{PacketTangentEnergy.lean} and associated modules. The pinned \href{https://github.com/gpartin/LeanKortewegDeVriesDerivation/blob/3cd002aa78d816dd308888ac0a5beabca7ce647e/DERIVATION.md}{derivation report} records source dependencies, scope, and the numerical table; its separate \href{https://github.com/gpartin/LeanKortewegDeVriesDerivation/blob/3cd002aa78d816dd308888ac0a5beabca7ce647e/examples/kdv_packet_screen.py}{screen script} implements the numerical test. No LeanPool PR or acceptance, peer review or empirical validation is represented.
+
+\section*{Declarations}
+AI assistance: ChatGPT and Codex assisted with drafting and formalization. This manuscript and diagram are licensed CC BY-NC-ND 4.0; the independently licensed software remains unchanged.
+\begin{thebibliography}{9}
+\bibitem{comparison} J. Gaison, S. Moskow, J. D. Wright, and Q. Zhang, Approximation of polyatomic FPU lattices by KdV equations, \href{https://doi.org/10.1137/130941638}{doi:10.1137/130941638}.
+\bibitem{native} Greg D. Partin, \href{https://github.com/gpartin/LeanKortewegDeVriesDerivation/tree/3cd002aa78d816dd308888ac0a5beabca7ce647e}{LeanKortewegDeVriesDerivation, exact owner-verified revision}, 2026.
+\end{thebibliography}
+\end{document}
