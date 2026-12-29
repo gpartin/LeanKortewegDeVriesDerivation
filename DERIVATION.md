@@ -112,3 +112,56 @@ lattice. The plane phase currents recover derivatives of the exact
 temporal and spatial symbols used in the stationary action. Passing
 from these exact balances to a uniform nonlinear modulation law for
 traveling packets remains the open step.
+
+## Traveling packet checkpoint
+
+The moving chart uses the occupied carrier clock with native centered step
+and the neighboring axis phase difference. The matter and regulator
+amplitudes vary together along the slow prepared direction.
+`PacketCurrents` evaluates the bond current on the actual two endpoints
+and derives the combined C19 face and edge weight. `PacketSteepening`
+solves both radial responses through second order. `PacketProjection`
+compares the moving profile's proposed next layer to the actual native
+centered advance. Its mixed amplitude and gradient derivative is
+strictly positive in the slow interval and is half the stationary cubic
+action derivative. In the right-moving spatial phase-gradient convention,
+the normalized steepening coefficient is negative. The independent
+measured cubic frequency coefficient sets the linear dispersion term.
+
+`PacketTangentEnergy` proves a conserved, coercive half-step energy on
+the full axis symbol band [0,24]. Its forcing estimate accumulates the
+norm of the row defect linearly in energy amplitude. The zero-pitch
+constant phase remains free. The estimate holds on the native
+four-row tangent of the same homogeneous occupied orbit.
+
+A reproducible numerical screen of exact axis-invariant V3.7 evolution
+compared the same well-prepared profile to nonlinear KdV at slow time
+0.3 and to two controls. The launch uses the same derived first and
+second radial responses for both live fields and fixes the
+phase-gradient profile independently of the KdV integration.
+
+| Axis cells | Native steps | Matter KdV RMS error | Dispersion only RMS error | Reversed steepening RMS error |
+| ---: | ---: | ---: | ---: | ---: |
+| 64 | 6,024 | 0.0013193 | 0.028341 | 0.056898 |
+| 96 | 20,331 | 0.0007014 | 0.028624 | 0.057210 |
+| 128 | 48,191 | 0.0002307 | 0.028476 | 0.057081 |
+| 160 | 94,123 | 0.0002181 | 0.028521 | 0.057127 |
+| 192 | 162,644 | 0.0001734 | 0.028501 | 0.057109 |
+
+This is a weak-amplitude, long-wavelength limit at fixed native tick on
+the chosen orbit. The measured quantities are neighboring phase
+differences and total elapsed phase ticks. No SI conversion is involved.
+
+The nonlinear convergence gate remains open. The conservative tangent
+bound removes exponential amplification in the frozen linear error
+equation. To transfer it to an actual packet, one needs the full smooth
+traveling-profile residual, including the radial and other acoustic
+components, and a moving energy estimate with a uniformly summable
+nonlinear forcing on the inverse-cubic time interval. The numerical
+screen tests a finite family and gives no uniform estimate.
+
+Relevant mathematical precedent includes Gaison, Moskow, Wright and
+Zhang, Approximation of Polyatomic FPU Lattices by KdV Equations,
+https://doi.org/10.1137/130941638. That argument uses an FPU lattice and
+supplies a model for the long-time estimate. It is outside the V3.7
+proof dependency chain.

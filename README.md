@@ -1,21 +1,16 @@
 # LeanKortewegDeVriesDerivation
 
-An exact V3.7 long-wave result on one prepared, occupied, periodic C19
-background with squared regulator magnitude 144. Both fields evolve in the
-native centered step. Lean proves that the slow density-visible acoustic
-branch has a strictly negative cubic phase correction, using the phase
-advance between neighboring sites and the native centered time step.
-The correction accumulates to a finite comoving phase on the cubic slow
-time scale for the exact linearized mode.
+A long-wave derivation on a prepared occupied axis branch of exact V3.7.
+Lean proves cubic dispersion of the slow acoustic mode, the steepening
+coefficient as a mixed derivative of the exact phase residual on a moving
+profile, and a uniform forced-energy estimate for the frozen live tangent.
 
-The nonlinear part computes the exact order-two source of the centered
-step for arbitrary spatial profiles and gives the forced modal solvability
-condition on the same slow branch. The remaining KdV step is to evaluate
-that solvability condition on the multiscale quadratic source, including
-mean and harmonic correctors, then control a live nonlinear packet
-through the slow time interval.
+The nonlinear slow-time convergence theorem remains open. The numerical
+packet screen runs the two live fields and compares them with the derived
+KdV coefficients and with two control envelopes.
 
-Use the pinned dependencies and run `python3 verify.py` for the build and
-axiom audit. See [derivation stages](DERIVATION.md) for the proof boundary.
+Run `python3 verify.py` for the Lean build and axiom audit with the pinned
+dependencies. Run `python3 examples/kdv_packet_screen.py` with NumPy for
+the packet comparison. See [derivation and evidence](DERIVATION.md).
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)

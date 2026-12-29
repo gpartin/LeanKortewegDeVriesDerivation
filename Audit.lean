@@ -31,3 +31,11 @@ import LeanKortewegDeVriesDerivation
 #print axioms C19KdV.plane_time_link_is_action_current
 #print axioms C19KdV.plane_axis_bond_is_action_current
 #print axioms C19KdV.ActionJet.occupied_matter_time_taylor
+
+#print axioms C19KdV.Packet.projected_advance_defect
+#print axioms C19KdV.Packet.second_radial_rows
+#print axioms C19KdV.Packet.current_curvature_is_stationary_jet
+#print axioms C19KdV.Packet.native_projected_steepening
+#print axioms C19KdV.Packet.slow_steepening_coefficient
+#print axioms C19KdV.Packet.axis_tangent_energy_coercive
+#print axioms C19KdV.Packet.forced_axis_energy_accumulation

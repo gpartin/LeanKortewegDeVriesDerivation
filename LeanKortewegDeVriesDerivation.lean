@@ -4,3 +4,5 @@ import LeanKortewegDeVriesDerivation.SlowTimePhase
 import LeanKortewegDeVriesDerivation.ModalProjection
 import LeanKortewegDeVriesDerivation.StationaryPhaseAction
 import LeanKortewegDeVriesDerivation.PhaseBalance
+import LeanKortewegDeVriesDerivation.PacketProjection
+import LeanKortewegDeVriesDerivation.PacketTangentEnergy
