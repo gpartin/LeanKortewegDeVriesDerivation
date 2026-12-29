@@ -63,3 +63,52 @@ resolve the mean and harmonic equations, and obtain uniform control of
 the exact centered update. The native mode here is a first variation
 around an exact nonlinear orbit, with no established nonlinear KdV
 convergence of finite-amplitude data.
+
+## Stationary phase follow-up
+
+The two-phase homogeneous calculation uses squared amplitudes `a=|Psi|²` and
+`b=|chi|²`. Let `D(w)=2(1-cos(h*w))/h²` and
+`L(k)=24(1-cos k)`. Per site, twice the native action evaluated on plane
+phases is
+
+```text
+a D(wPsi) + b D(wChi)
+- a²/2 - a b - (b-361)^6/(2*19^8)
+- b L(kChi) - a b L(kPsi+kChi)/361.
+```
+
+The two derivatives with respect to populations recover the exact force rates
+in C19Core's polarized history theorem. The stationary density matrix has
+diagonal entries 1 and the chi well slope and off-diagonals 1. Its inverse
+gives the leading live density response in the slow characteristic
+direction. The determinant of the phase Hessian recovers the existing
+two-field acoustic polynomial exactly. The cubic action jet along the slow
+null direction is strictly positive at the occupied seed. Second- and third-order density coefficients cancel from the cubic
+stationary restriction.
+
+For an independent numerical check in native phase units, the slow speed
+is about 0.62212, the ratio of regulator to matter phase-gradient variation
+is about -0.19568, and the third directional derivative of the stationary
+phase jet is about 566.895 with matter phase-gradient variation set to one.
+The corresponding magnitude after dividing by twice the sound speed times
+the phase inertia is about 0.26769. These numbers are diagnostic renderings
+of the homogeneous modulation calculation. The certified sign does not
+assume any of these decimal values.
+
+The first remaining bridge is from this homogeneous stationary phase jet to
+the order-two forced rows of a nonuniform moving packet. The target is a
+conservative modulation law for both native phase currents, the mean and
+second harmonic equations on the same live orbit, and control of the
+difference between the resulting modulation ansatz and the exact native
+centered history over scaled time. The published checkpoint proves the linear cubic phase limit and the
+finite-pitch forced modal solvability test. Nonlinear convergence remains
+open.
+
+`PhaseBalance` proves separate local time-link balances for Ψ and χ in
+the exact centered update. The same reciprocal area current enters
+both balances, and the direct χ spring supplies an additional current.
+Reversing the directed bonds cancels both global flux sums on a finite
+lattice. The plane phase currents recover derivatives of the exact
+temporal and spatial symbols used in the stationary action. Passing
+from these exact balances to a uniform nonlinear modulation law for
+traveling packets remains the open step.
