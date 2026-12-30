@@ -7,14 +7,14 @@ name = "LeanKortewegDeVriesDerivation"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+rev = "6e13055f085dd4d867eaabdab9ec70e44fb68b7c"
 
 [[require]]
 name = "LeanJeansDerivation"
 git = "https://github.com/gpartin/LeanJeansDerivation.git"
-rev = "2e951cf3c679f26bfd233023913093be4ff5c7f7"
+rev = "09249ac5753f02f13a2d71ce1d3ed03d40cc2eaf"
 
 [[require]]
 name = "LeanBogoliubovDerivation"
 git = "https://github.com/gpartin/LeanBogoliubovDerivation.git"
-rev = "49bc04b5bfc5b7b417d068f0439aea312151efdf"
+rev = "dd904da315121de49c43925b6cbcb8d12259bda0"
