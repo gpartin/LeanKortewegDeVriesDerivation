@@ -176,3 +176,11 @@ zero-amplitude linearization multiplied by the positive native rescaling `-cubic
 The explicit nonzero slow branch and quadrature are checked, and the quadratic term of the
 imported commutator is separately displayed. This does not derive nonlinear KdV or
 isospectrality; the native finite-amplitude convergence gap remains open.
+
+## Accepted LeanPool scope and precise coefficient provenance
+
+LeanPool #1811 merged on January 1, 2027 UTC, at `1b61bf97895f000d977ee60a4d340301a28adba7`.
+The accepted `native_projected_steepening` identifies the mixed phase-defect derivative with `currentCurvature`; `native_slow_steepening_nonzero` proves that derivative is positive throughout `slowBand`.
+The negative normalized steepening coefficient is a separate expression: `-currentCurvature / (velocity * slowInertia)` in the right-moving convention. The Lax comparison is linearized and requires the native time rescaling. No full nonlinear convergence or isospectrality follows.
+The existing preprint DOI 10.5281/zenodo.25767689 describes the earlier coefficient and frozen-tangent checkpoint; the later Lax comparison is in pinned owner revision `5b42ea3a9e1daedccbb44375c7a79a561541055f`.
+The maintainer revision of the submitted port changed only card/formalization metadata; no proposed later action refactor was merged.
