@@ -45,7 +45,7 @@ theorem comoving_reference_harmonic_limit {l r s τ : ℝ} {ticks : ℕ → ℕ}
   have him : (phase (τ * cubicFrequency s)).im = Real.sin (τ * cubicFrequency s) :=
     Complex.exp_ofReal_mul_I_im _
   rw [hre, him] at H
-  simpa only [slowReferenceHarmonic, Real.cos_sub, mul_comm (Real.cos x),
+  simpa only [Function.comp_apply, slowReferenceHarmonic, Real.cos_sub, mul_comm (Real.cos x),
     mul_comm (Real.sin x)] using H
 
 /-- The only comparison input to the imported Lax operators is a real infinitesimal perturbation
