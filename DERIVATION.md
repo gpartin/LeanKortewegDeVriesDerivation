@@ -165,3 +165,14 @@ Zhang, Approximation of Polyatomic FPU Lattices by KdV Equations,
 https://doi.org/10.1137/130941638. That argument uses an FPU lattice and
 supplies a model for the long-time estimate. It is outside the V3.7
 proof dependency chain.
+
+### Independent linearized Lax comparison (partial)
+
+`TauCetiLinearizedLax` compares the already derived native signed cubic phase limit with
+Tau Ceti's independently defined `KdV.laxL` and `KdV.laxB` (Lean 4.37.0, commit
+`8da081f38942c3b2b4930ac863f772106d6ef9d8`). The reference harmonic reconstructed
+from the native phase has a time derivative equal to the imported Lax commutator's
+zero-amplitude linearization multiplied by the positive native rescaling `-cubicFrequency`.
+The explicit nonzero slow branch and quadrature are checked, and the quadratic term of the
+imported commutator is separately displayed. This does not derive nonlinear KdV or
+isospectrality; the native finite-amplitude convergence gap remains open.
