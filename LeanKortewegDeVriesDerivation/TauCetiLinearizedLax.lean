@@ -108,7 +108,7 @@ theorem lax_harmonic_linearization (s τ x : ℝ) :
     (-6 * Real.cos (x - τ * cubicFrequency s) * Real.sin (x - τ * cubicFrequency s))).sub
       ((hasDerivAt_id (0 : ℝ)).const_mul (Real.sin (x - τ * cubicFrequency s))) using 1
   · funext ε
-    simp [Pi.sub_apply, Pi.pow_apply, id_eq] <;> ring
+    simp [Pi.sub_apply, Pi.pow_apply, id_eq]
   · simp
 
 /-- The time generator of the native limiting harmonic equals the positive-rescaled linearized
@@ -121,7 +121,7 @@ theorem native_cubic_time_matches_linearized_lax (s τ x : ℝ) :
   convert (Real.hasDerivAt_cos (x - τ * cubicFrequency s)).comp τ
     ((hasDerivAt_const τ x).sub ((hasDerivAt_id τ).mul_const (cubicFrequency s))) using 1
   · funext t
-    simp [Function.comp_def, Pi.sub_apply, id_eq, mul_comm]
+    simp [Pi.sub_apply, id_eq]
   · ring
 
 /-- Nontrivial actual native slow branch: its coefficient is strictly negative, so the comparison
