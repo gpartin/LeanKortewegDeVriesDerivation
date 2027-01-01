@@ -78,7 +78,7 @@ theorem comoving_phase_limit {l r s τ : ℝ} {ticks : ℕ → ℕ}
     ((omega l r s n - Real.sqrt (6*s)*pitch n) / pitch n^3)) = _
   rw [he, comovingPhase, tone_as_phase hpos hn]
   unfold phase omega
-  rw [← Complex.exp_nat_mul, ← Complex.exp_add]
+  rw [← Complex.exp_natCast_mul, ← Complex.exp_add]
   push_cast
   congr 1
   ring
