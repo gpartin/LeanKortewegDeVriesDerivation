@@ -39,3 +39,8 @@ import LeanKortewegDeVriesDerivation
 #print axioms C19KdV.Packet.slow_steepening_coefficient
 #print axioms C19KdV.Packet.axis_tangent_energy_coercive
 #print axioms C19KdV.Packet.forced_axis_energy_accumulation
+
+#print axioms C19KdV.comoving_reference_harmonic_limit
+#print axioms C19KdV.lax_harmonic_linearization
+#print axioms C19KdV.native_cubic_time_matches_linearized_lax
+#print axioms C19KdV.native_slow_linearized_lax_witness

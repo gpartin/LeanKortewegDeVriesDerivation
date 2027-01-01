@@ -6,3 +6,5 @@ import LeanKortewegDeVriesDerivation.StationaryPhaseAction
 import LeanKortewegDeVriesDerivation.PhaseBalance
 import LeanKortewegDeVriesDerivation.PacketProjection
 import LeanKortewegDeVriesDerivation.PacketTangentEnergy
+
+import LeanKortewegDeVriesDerivation.TauCetiLinearizedLax
