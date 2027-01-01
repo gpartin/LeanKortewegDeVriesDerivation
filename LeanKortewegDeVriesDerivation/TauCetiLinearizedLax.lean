@@ -21,7 +21,7 @@ nonuniform nonlinear dynamics converges to KdV or that it is isospectral.
 
 namespace C19KdV
 
-open C19Bogoliubov C19Jeans C19Core.CoarseGraining Filter Set Complex
+open C19Bogoliubov C19Jeans C19Core.CoarseGraining LeanDirac Filter Set Complex
 open scoped Topology
 noncomputable section
 
@@ -40,8 +40,13 @@ theorem comoving_reference_harmonic_limit {l r s τ : ℝ} {ticks : ℕ → ℕ}
   have hr := Complex.continuous_re.continuousAt.tendsto.comp h
   have hi := Complex.continuous_im.continuousAt.tendsto.comp h
   have H := (hr.mul_const (Real.cos x)).add (hi.mul_const (Real.sin x))
-  simpa [slowReferenceHarmonic, phase, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, Real.cos_sub, mul_comm] using H
+  have hre : (phase (τ * cubicFrequency s)).re = Real.cos (τ * cubicFrequency s) :=
+    Complex.exp_ofReal_mul_I_re _
+  have him : (phase (τ * cubicFrequency s)).im = Real.sin (τ * cubicFrequency s) :=
+    Complex.exp_ofReal_mul_I_im _
+  rw [hre, him] at H
+  simpa only [slowReferenceHarmonic, Real.cos_sub, mul_comm (Real.cos x),
+    mul_comm (Real.sin x)] using H
 
 /-- The only comparison input to the imported Lax operators is a real infinitesimal perturbation
 of the reference harmonic, with test function 1. -/
@@ -58,8 +63,8 @@ private theorem scaled_harmonic_derivative (s τ ε : ℝ) :
   have h := (Real.hasDerivAt_cos (y - τ * cubicFrequency s)).comp y
     ((hasDerivAt_id y).sub_const (τ * cubicFrequency s))
   change deriv (fun y : ℝ => ε * Real.cos (y - τ * cubicFrequency s)) y = _
-  rw [(h.const_mul ε).deriv]
-  ring
+  simpa only [Function.comp_apply, id_eq, mul_one, mul_neg, neg_mul] using
+    (h.const_mul ε).deriv
 
 private theorem scaled_harmonic_third (s τ ε : ℝ) :
     iteratedDeriv 3 (fun y : ℝ => ε * slowReferenceHarmonic s τ y) =
@@ -69,15 +74,13 @@ private theorem scaled_harmonic_third (s τ ε : ℝ) :
     funext y
     have h := (Real.hasDerivAt_sin (y - τ * cubicFrequency s)).comp y
       ((hasDerivAt_id y).sub_const (τ * cubicFrequency s))
-    rw [(h.const_mul (-ε)).deriv]
-    ring
+    simpa only [Function.comp_apply, id_eq, mul_one] using (h.const_mul (-ε)).deriv
   have h₃ : deriv (fun y : ℝ => -ε * Real.cos (y - τ * cubicFrequency s)) =
       fun y => ε * Real.sin (y - τ * cubicFrequency s) := by
     funext y
     have h := (Real.hasDerivAt_cos (y - τ * cubicFrequency s)).comp y
       ((hasDerivAt_id y).sub_const (τ * cubicFrequency s))
-    rw [(h.const_mul (-ε)).deriv]
-    ring
+    simpa only [Function.comp_apply, id_eq, mul_one, neg_mul_neg] using (h.const_mul (-ε)).deriv
   simp only [iteratedDeriv_succ, iteratedDeriv_zero, scaled_harmonic_derivative, h₂, h₃]
 
 /-- Exact imported commutator: its term linear in the reference amplitude and its distinct
@@ -103,7 +106,10 @@ theorem lax_harmonic_linearization (s τ x : ℝ) :
   simp_rw [lax_harmonic_commutator_exact]
   convert (((hasDerivAt_id (0 : ℝ)).pow 2).const_mul
     (-6 * Real.cos (x - τ * cubicFrequency s) * Real.sin (x - τ * cubicFrequency s))).sub
-      ((hasDerivAt_id (0 : ℝ)).const_mul (Real.sin (x - τ * cubicFrequency s))) using 1 <;> ring
+      ((hasDerivAt_id (0 : ℝ)).const_mul (Real.sin (x - τ * cubicFrequency s))) using 1
+  · funext ε
+    simp [Pi.sub_apply, Pi.pow_apply, id_eq] <;> ring
+  · simp
 
 /-- The time generator of the native limiting harmonic equals the positive-rescaled linearized
 independent Lax commutator. This is a comparison after deriving the actual cubic coefficient. -/
@@ -113,7 +119,10 @@ theorem native_cubic_time_matches_linearized_lax (s τ x : ℝ) :
   rw [(lax_harmonic_linearization s τ x).deriv]
   unfold slowReferenceHarmonic
   convert (Real.hasDerivAt_cos (x - τ * cubicFrequency s)).comp τ
-    ((hasDerivAt_const τ x).sub ((hasDerivAt_id τ).mul_const (cubicFrequency s))) using 1 <;> ring
+    ((hasDerivAt_const τ x).sub ((hasDerivAt_id τ).mul_const (cubicFrequency s))) using 1
+  · funext t
+    simp [Function.comp_def, Pi.sub_apply, id_eq, mul_comm]
+  · ring
 
 /-- Nontrivial actual native slow branch: its coefficient is strictly negative, so the comparison
 uses a strictly positive time rescaling. At the quadrature x=π/2 the independent linearized
